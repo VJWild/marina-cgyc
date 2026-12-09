@@ -32,8 +32,8 @@ Route::middleware(['auth'])->group(function () {
 
     Route::view('/profile', 'profile')->name('profile');
 
-    // Logout directo desde la Sidebar
-    Route::post('/logout', function (Request $request) {
+// Logout seguro desde la Sidebar (soporta POST y GET si expira el token)
+    Route::match(['get', 'post'], '/logout', function (Request $request) {
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

@@ -1,44 +1,44 @@
 <div class="h-full w-full flex flex-col md:flex-row overflow-hidden relative">
 
-    <!-- ÁREA CENTRAL: CABECERA DE FILTROS + SECCIONES CROMÁTICAS -->
+    <!-- ÁREA CENTRAL: CABECERA DE FILTROS + ZARPES ACTIVOS + SECCIONES CROMÁTICAS -->
     <div class="flex-1 flex flex-col h-full overflow-hidden p-4 md:p-6">
 
         <!-- Cabecera Operativa -->
-        <div class="glass-panel rounded-3xl px-6 py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shrink-0 mb-6" style="flex-wrap: wrap;">
+        <div class="glass-panel rounded-3xl px-6 py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shrink-0 mb-6">
             <div>
-                <div class="flex items-center gap-2.5">
+                <div class="flex flex-wrap items-center gap-2.5">
                     <h1 class="text-xl md:text-2xl font-bold text-white tracking-tight">Muelles</h1>
-                    <span class="text-[10px] uppercase tracking-widest font-bold bg-[#C8102E]/25 text-rose-300 border border-[#C8102E]/40 px-3 py-0.5 rounded-full" style="white-space: nowrap;">
-                        En vivo
+                    <span class="whitespace-nowrap text-[10px] uppercase tracking-widest font-bold bg-[#C8102E]/25 text-rose-300 border border-[#C8102E]/40 px-3 py-0.5 rounded-full">
+                        Operaciones en Vivo
                     </span>
                 </div>
-                <p class="text-xs text-blue-200/70 mt-1">Asignación de puestos, consulta de información y registro de zarpes.</p>
+                <p class="text-xs text-blue-200/70 mt-1">Asignación de puestos, despacho de zarpes con destino y control de retornos.</p>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3" style="flex-wrap: wrap;">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
                 <!-- Buscador en tiempo real -->
-                <div class="relative w-full sm:w-64" style="flex: 1 1 200px;">
+                <div class="relative w-full lg:w-64">
                     <i class="fas fa-search absolute left-4 top-3.5 text-blue-200/50 text-sm"></i>
                     <input
                         wire:model.live.debounce.200ms="search"
                         type="text"
-                        placeholder="Puesto, barco, matrícula o armador..."
+                        placeholder="Puesto, barco, matrícula..."
                         class="w-full pl-11 pr-4 py-2.5 glass-card rounded-2xl text-xs text-white placeholder-blue-200/45 focus:ring-2 focus:ring-blue-400/40 outline-none"
                     >
                 </div>
 
                 <!-- Filtros rápidos de estado -->
-                <div class="flex items-center bg-[#061020]/60 p-1.5 rounded-2xl border border-white/15 text-[10px] md:text-[11px] font-bold uppercase tracking-wider" style="flex: 1 1 auto;">
-                    <button wire:click="$set('statusFilter', 'all')" style="white-space: nowrap;" class="flex-1 px-2.5 md:px-3 py-1.5 rounded-xl text-center transition-all {{ $statusFilter === 'all' ? 'btn-apple-navy' : 'text-blue-200/70 hover:text-white' }}">
+                <div class="flex bg-[#061020]/60 p-1.5 rounded-2xl border border-white/15 text-[11px] font-bold uppercase tracking-wider overflow-x-auto custom-scrollbar shrink-0">
+                    <button wire:click="$set('statusFilter', 'all')" class="px-3 py-1.5 rounded-xl transition-all whitespace-nowrap shrink-0 {{ $statusFilter === 'all' ? 'btn-apple-navy' : 'text-blue-200/70 hover:text-white' }}">
                         Todos
                     </button>
-                    <button wire:click="$set('statusFilter', 'en_marina')" style="white-space: nowrap;" class="flex-1 px-2.5 md:px-3 py-1.5 rounded-xl text-center transition-all {{ $statusFilter === 'en_marina' ? 'btn-apple-navy' : 'text-blue-200/70 hover:text-white' }}">
+                    <button wire:click="$set('statusFilter', 'en_marina')" class="px-3 py-1.5 rounded-xl transition-all whitespace-nowrap shrink-0 {{ $statusFilter === 'en_marina' ? 'btn-apple-navy' : 'text-blue-200/70 hover:text-white' }}">
                         En Marina
                     </button>
-                    <button wire:click="$set('statusFilter', 'de_viaje')" style="white-space: nowrap;" class="flex-1 px-2.5 md:px-3 py-1.5 rounded-xl text-center transition-all {{ $statusFilter === 'de_viaje' ? 'btn-apple-crimson' : 'text-blue-200/70 hover:text-white' }}">
+                    <button wire:click="$set('statusFilter', 'de_viaje')" class="px-3 py-1.5 rounded-xl transition-all whitespace-nowrap shrink-0 {{ $statusFilter === 'de_viaje' ? 'btn-apple-crimson' : 'text-blue-200/70 hover:text-white' }}">
                         En Zarpe
                     </button>
-                    <button wire:click="$set('statusFilter', 'free')" style="white-space: nowrap;" class="flex-1 px-2.5 md:px-3 py-1.5 rounded-xl text-center transition-all {{ $statusFilter === 'free' ? 'btn-apple-navy' : 'text-blue-200/70 hover:text-white' }}">
+                    <button wire:click="$set('statusFilter', 'free')" class="px-3 py-1.5 rounded-xl transition-all whitespace-nowrap shrink-0 {{ $statusFilter === 'free' ? 'btn-apple-navy' : 'text-blue-200/70 hover:text-white' }}">
                         Libres
                     </button>
                 </div>
@@ -49,94 +49,156 @@
         @if (session()->has('status_message'))
             <div class="mb-4 px-5 py-3 rounded-2xl glass-card border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 text-xs font-bold flex items-center justify-between animate-fade-in shrink-0">
                 <div class="flex items-center gap-2.5">
-                    <i class="fas fa-circle-check text-emerald-400 text-sm"></i>
+                    <i class="fas fa-circle-check text-emerald-400 text-sm shrink-0"></i>
                     <span>{{ session('status_message') }}</span>
                 </div>
             </div>
         @endif
 
-        <!-- Listado de Zonas y Tarjetas de Puestos -->
+        <!-- Listado de Embarcaciones en Zarpe + Zonas y Tarjetas de Puestos -->
         <div class="flex-1 overflow-y-auto custom-scrollbar pr-1 pb-10 space-y-6">
-            @forelse ($filteredZones as $zone)
-                @php
-                    $isCollapsed = empty($search) && in_array($zone->id, $collapsedZones);
-                @endphp
-                <div class="glass-panel p-5 md:p-6 rounded-[2rem]">
-                    <div wire:click="toggleZone({{ $zone->id }})" class="flex items-center pl-1 cursor-pointer group select-none">
-                        <div class="w-3.5 h-3.5 rounded-full mr-3 shadow-md transition-transform group-hover:scale-125" style="background-color: {{ $zone->hex_code }}"></div>
-                        <h2 class="text-sm md:text-base font-bold text-white uppercase tracking-widest">Zona {{ $zone->name }}</h2>
-                        <span class="ml-auto md:ml-4 text-[10px] font-bold text-blue-200 bg-white/10 px-3 py-1 rounded-full border border-white/15">
-                            {{ $zone->slips->count() }} ptos.
-                        </span>
-                        <div class="ml-3 w-7 h-7 flex items-center justify-center rounded-full bg-white/10 group-hover:bg-white/20 transition-colors">
-                            <i class="fas fa-chevron-up text-white text-[10px] transition-transform duration-300 {{ $isCollapsed ? 'rotate-180' : '' }}"></i>
+
+            <!-- PANEL DE EMBARCACIONES EN ZARPE ACTIVO (Puestos Liberados) -->
+            @if ($sailingBoats->isNotEmpty() && in_array($statusFilter, ['all', 'de_viaje']))
+                <div class="glass-panel p-5 md:p-6 rounded-[2rem] border border-amber-400/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+                            <h2 class="text-sm md:text-base font-bold text-white uppercase tracking-widest">
+                                Embarcaciones en Zarpe (Por Fuera)
+                            </h2>
+                            <span class="whitespace-nowrap text-[10px] font-bold text-amber-200 bg-amber-500/20 px-3 py-0.5 rounded-full border border-amber-400/30">
+                                {{ $sailingBoats->count() }} navegando
+                            </span>
                         </div>
+                        <p class="text-[11px] text-blue-200/70">Sus puestos fueron liberados automáticamente mientras están fuera de la marina.</p>
                     </div>
 
-                    @if (!$isCollapsed)
-                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3.5 md:gap-4 mt-5">
-                            @foreach ($zone->slips as $slip)
-                                @php
-                                    $hasBoats = $slip->boats->isNotEmpty();
-                                    $isShared = $slip->boats->count() > 1;
-                                    $isSelected = $selectedSlipId === $slip->id;
-                                @endphp
-
-                                <div
-                                    wire:click="selectSlip({{ $slip->id }})"
-                                    class="glass-card glass-card-hover p-3 md:p-3.5 rounded-3xl cursor-pointer flex flex-col justify-between items-center text-center min-h-[7.5rem] md:min-h-[8.25rem] relative overflow-hidden {{ $isSelected ? 'ring-2 ring-white bg-white/20 scale-[1.02]' : '' }}"
-                                >
-                                    @if ($hasBoats)
-                                        <div class="absolute top-0 w-full h-1.5" style="background-color: {{ $zone->hex_code }}"></div>
-
-                                        <div class="w-full flex items-center justify-between px-1 pt-0.5 mb-1">
-                                            <span class="text-[10px] font-bold text-blue-200/70 tracking-widest">Nº {{ $slip->code }}</span>
-                                            @if ($isShared)
-                                                <span class="text-[8px] font-bold uppercase bg-blue-500/30 text-blue-200 px-1.5 py-0.5 rounded-md border border-blue-400/30">
-                                                    Compartido ({{ $slip->boats->count() }})
-                                                </span>
-                                            @endif
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                        @foreach ($sailingBoats as $boatOut)
+                            <div class="glass-card p-4 rounded-3xl border border-amber-400/35 bg-amber-500/10 flex flex-col justify-between gap-3">
+                                <div>
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <p class="font-bold text-sm text-white truncate">{{ $boatOut->name }}</p>
+                                            <p class="text-[10px] font-semibold text-blue-200/70 uppercase truncate">{{ $boatOut->matricula }}</p>
                                         </div>
+                                        @if ($boatOut->activeSailing?->originSlip)
+                                            <span class="whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-blue-100 border border-white/15">
+                                                Salió de #{{ $boatOut->activeSailing->originSlip->code }}
+                                            </span>
+                                        @endif
+                                    </div>
 
-                                        <div class="w-full space-y-1.5 my-auto">
-                                            @foreach ($slip->boats as $boatInSlip)
-                                                @php
-                                                    $isBoatSailing = $boatInSlip->navigation_status === 'de_viaje';
-                                                @endphp
-                                                <div class="w-full px-2.5 py-1.5 rounded-2xl bg-white/10 border {{ $isBoatSailing ? 'border-amber-400/40 bg-amber-500/10' : 'border-white/10' }} flex flex-col items-start text-left">
-                                                    <div class="w-full flex items-center justify-between gap-1">
-                                                        <span class="font-bold text-[11px] text-white truncate">{{ $boatInSlip->name }}</span>
-                                                        <span class="w-2 h-2 rounded-full shrink-0 {{ $isBoatSailing ? 'bg-amber-400' : 'bg-emerald-400' }}"></span>
-                                                    </div>
-                                                    <div class="w-full flex items-center justify-between text-[8px] text-blue-200/70 font-semibold uppercase mt-0.5">
-                                                        <span class="truncate">{{ $boatInSlip->matricula }}</span>
-                                                        @if ($isBoatSailing)
-                                                            <span class="text-amber-300 font-bold ml-1 truncate">
-                                                                <i class="fas fa-location-arrow mr-0.5"></i>{{ $boatInSlip->activeSailing?->destination ?? 'Zarpe' }}
-                                                            </span>
-                                                        @endif
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    @else
-                                        <div class="absolute top-0 w-full h-1.5 bg-white/15"></div>
-                                        <span class="text-[10px] font-bold text-blue-200/50 mt-2 tracking-widest">Nº {{ $slip->code }}</span>
-                                        <span class="my-auto font-bold text-[9px] uppercase text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-400/30">
-                                            <i class="fas fa-check mr-1"></i>Disponible
-                                        </span>
-                                    @endif
+                                    <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] space-y-1">
+                                        <p class="text-amber-300 font-bold truncate">
+                                            <i class="fas fa-location-arrow mr-1"></i>Destino: {{ $boatOut->activeSailing?->destination ?? 'En navegación' }}
+                                        </p>
+                                        @if ($boatOut->activeSailing?->departed_at)
+                                            <p class="text-blue-200/75">
+                                                Salida: {{ $boatOut->activeSailing->departed_at->format('d/m/Y H:i') }}
+                                            </p>
+                                        @endif
+                                        @if ($boatOut->activeSailing?->expected_return_at)
+                                            <p class="text-blue-200/75">
+                                                Retorno est.: {{ $boatOut->activeSailing->expected_return_at->format('d/m/Y H:i') }}
+                                            </p>
+                                        @endif
+                                    </div>
                                 </div>
-                            @endforeach
-                        </div>
-                    @endif
+
+                                <button
+                                    wire:click="openReturnModal({{ $boatOut->id }})"
+                                    class="btn-apple-navy w-full py-2.5 px-3 rounded-2xl text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 whitespace-nowrap"
+                                >
+                                    <i class="fas fa-anchor text-emerald-400"></i> Registrar Retorno a Marina
+                                </button>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
-            @empty
+            @elseif ($statusFilter === 'de_viaje' && $sailingBoats->isEmpty())
                 <div class="glass-panel p-12 rounded-[2rem] text-center">
-                    <i class="fas fa-ship text-4xl text-blue-200/30 mb-3"></i>
-                    <p class="text-sm font-semibold text-blue-100">No se encontraron puestos ni embarcaciones con ese criterio.</p>
+                    <i class="fas fa-compass text-4xl text-amber-300/30 mb-3 block"></i>
+                    <p class="text-sm font-semibold text-blue-100">No hay embarcaciones en zarpe en este momento.</p>
                 </div>
-            @endforelse
+            @endif
+
+            <!-- SECCIONES CROMÁTICAS Y PUESTOS -->
+            @if ($statusFilter !== 'de_viaje')
+                @forelse ($filteredZones as $zone)
+                    @php
+                        $isCollapsed = empty($search) && in_array($zone->id, $collapsedZones);
+                    @endphp
+                    <div class="glass-panel p-5 md:p-6 rounded-[2rem]">
+                        <div wire:click="toggleZone({{ $zone->id }})" class="flex items-center pl-1 cursor-pointer group select-none">
+                            <div class="w-3.5 h-3.5 rounded-full mr-3 shadow-md transition-transform group-hover:scale-125 shrink-0" style="background-color: {{ $zone->hex_code }}"></div>
+                            <h2 class="text-sm md:text-base font-bold text-white uppercase tracking-widest">Zona {{ $zone->name }}</h2>
+                            <span class="ml-auto md:ml-4 whitespace-nowrap text-[10px] font-bold text-blue-200 bg-white/10 px-3 py-1 rounded-full border border-white/15">
+                                {{ $zone->slips->count() }} ptos.
+                            </span>
+                            <div class="ml-3 w-7 h-7 flex items-center justify-center rounded-full bg-white/10 group-hover:bg-white/20 transition-colors shrink-0">
+                                <i class="fas fa-chevron-up text-white text-[10px] transition-transform duration-300 {{ $isCollapsed ? 'rotate-180' : '' }}"></i>
+                            </div>
+                        </div>
+
+                        @if (!$isCollapsed)
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3.5 md:gap-4 mt-5">
+                                @foreach ($zone->slips as $slip)
+                                    @php
+                                        $hasBoats = $slip->boats->isNotEmpty();
+                                        $isShared = $slip->boats->count() > 1;
+                                        $isSelected = $selectedSlipId === $slip->id;
+                                    @endphp
+
+                                    <div
+                                        wire:click="selectSlip({{ $slip->id }})"
+                                        class="glass-card glass-card-hover p-3 md:p-3.5 rounded-3xl cursor-pointer flex flex-col justify-between items-center text-center min-h-[7.5rem] md:min-h-[8.25rem] relative overflow-hidden {{ $isSelected ? 'ring-2 ring-white bg-white/20 scale-[1.02]' : '' }}"
+                                    >
+                                        @if ($hasBoats)
+                                            <div class="absolute top-0 w-full h-1.5" style="background-color: {{ $zone->hex_code }}"></div>
+
+                                            <div class="w-full flex items-center justify-between px-1 pt-0.5 mb-1">
+                                                <span class="text-[10px] font-bold text-blue-200/70 tracking-widest">Nº {{ $slip->code }}</span>
+                                                @if ($isShared)
+                                                    <span class="whitespace-nowrap text-[8px] font-bold uppercase bg-blue-500/30 text-blue-200 px-1.5 py-0.5 rounded-md border border-blue-400/30">
+                                                        Compartido ({{ $slip->boats->count() }})
+                                                    </span>
+                                                @endif
+                                            </div>
+
+                                            <div class="w-full space-y-1.5 my-auto">
+                                                @foreach ($slip->boats as $boatInSlip)
+                                                    <div class="w-full px-2.5 py-1.5 rounded-2xl bg-white/10 border border-white/10 flex flex-col items-start text-left">
+                                                        <div class="w-full flex items-center justify-between gap-1">
+                                                            <span class="font-bold text-[11px] text-white truncate">{{ $boatInSlip->name }}</span>
+                                                            <span class="w-2 h-2 rounded-full shrink-0 bg-emerald-400"></span>
+                                                        </div>
+                                                        <div class="w-full flex items-center justify-between text-[8px] text-blue-200/70 font-semibold uppercase mt-0.5">
+                                                            <span class="truncate">{{ $boatInSlip->matricula }}</span>
+                                                        </div>
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                        @else
+                                            <div class="absolute top-0 w-full h-1.5 bg-white/15"></div>
+                                            <span class="text-[10px] font-bold text-blue-200/50 mt-2 tracking-widest">Nº {{ $slip->code }}</span>
+                                            <span class="my-auto whitespace-nowrap font-bold text-[9px] uppercase text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-400/30">
+                                                <i class="fas fa-check mr-1"></i>Disponible
+                                            </span>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+                @empty
+                    <div class="glass-panel p-12 rounded-[2rem] text-center">
+                        <i class="fas fa-ship text-4xl text-blue-200/30 mb-3"></i>
+                        <p class="text-sm font-semibold text-blue-100">No se encontraron puestos ni embarcaciones con ese criterio.</p>
+                    </div>
+                @endforelse
+            @endif
         </div>
     </div>
 
@@ -169,12 +231,12 @@
                         </button>
                     </div>
 
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <div class="flex items-end">
                             <span class="text-3xl font-light text-blue-300/50 mr-1 pb-1">#</span>
                             <span class="text-5xl font-bold tracking-tighter text-white">{{ $selectedSlip->code }}</span>
                         </div>
-                        <span class="text-[10px] uppercase font-bold px-3.5 py-1.5 rounded-full shadow-md text-white tracking-wider"
+                        <span class="whitespace-nowrap text-[10px] uppercase font-bold px-3.5 py-1.5 rounded-full shadow-md text-white tracking-wider"
                               style="background-color: {{ $selectedSlip->zone->hex_code }}">
                             Zona {{ $selectedSlip->zone->name }}
                         </span>
@@ -188,7 +250,7 @@
                             </span>
                         </div>
                         @if ($selectedSlip->max_aforo_ft)
-                            <span class="text-[10px] font-bold text-blue-200/75 uppercase">Aforo Ref: {{ $selectedSlip->max_aforo_ft }} ft</span>
+                            <span class="text-[10px] font-bold text-blue-200/75 uppercase whitespace-nowrap">Aforo Ref: {{ $selectedSlip->max_aforo_ft }} ft</span>
                         @endif
                     </div>
                 </div>
@@ -200,7 +262,7 @@
                     @if ($selectedSlip->boats->isNotEmpty())
                         <div class="space-y-4">
                             <h3 class="text-blue-200/80 font-bold uppercase tracking-[0.16em] text-[10px] flex items-center">
-                                <i class="fas fa-file-invoice mr-2 text-blue-300/60"></i> Información Detallada
+                                <i class="fas fa-file-invoice mr-2 text-blue-300/60"></i> Ficha Técnica y Control de Viaje
                             </h3>
 
                             @foreach ($selectedSlip->boats as $boat)
@@ -210,17 +272,17 @@
                                 @endphp
                                 <div class="glass-card p-5 rounded-3xl space-y-4 border {{ $isSailing ? 'border-amber-400/40' : 'border-white/15' }}">
                                     <div class="flex items-start justify-between gap-2">
-                                        <div>
+                                        <div class="min-w-0">
                                             <p class="text-[10px] text-blue-200/60 uppercase font-bold tracking-widest">Embarcación</p>
-                                            <h4 class="text-xl font-bold text-white tracking-tight">{{ $boat->name }}</h4>
+                                            <h4 class="text-xl font-bold text-white tracking-tight truncate">{{ $boat->name }}</h4>
                                         </div>
 
                                         @if ($isSailing)
-                                            <span class="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                                            <span class="whitespace-nowrap shrink-0 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
                                                 <i class="fas fa-compass mr-1"></i>En Zarpe
                                             </span>
                                         @else
-                                            <span class="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                            <span class="whitespace-nowrap shrink-0 text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                                                 <i class="fas fa-anchor mr-1"></i>En Marina
                                             </span>
                                         @endif
@@ -277,7 +339,7 @@
                                                 wire:click="openSailingModal({{ $boat->id }})"
                                                 class="btn-apple-crimson w-full py-3 px-4 rounded-2xl text-[11px] font-bold uppercase tracking-widest flex items-center justify-center gap-2"
                                             >
-                                                <i class="fas fa-compass"></i> Registrar Zarpe
+                                                <i class="fas fa-compass"></i> Autorizar Zarpe de Viaje
                                             </button>
                                         @endif
 
@@ -305,7 +367,7 @@
                     <div class="pt-2 border-t border-white/10">
                         <h3 class="text-blue-200/80 font-bold mb-3 uppercase tracking-[0.15em] text-[10px] flex items-center">
                             <i class="fas fa-anchor mr-2 text-blue-300/60"></i>
-                            {{ $selectedSlip->boats->isNotEmpty() ? 'Asigna un puesto a una Embarcación' : 'Asignar Embarcación a este Muelle' }}
+                            {{ $selectedSlip->boats->isNotEmpty() ? 'Amarrar Embarcación Adicional' : 'Asignar Embarcación a este Muelle' }}
                         </h3>
 
                         <div class="relative mb-4">
@@ -325,19 +387,19 @@
                                         <div class="truncate">
                                             <p class="font-bold text-xs text-white truncate">{{ $boatItem->name }}</p>
                                             <p class="text-[10px] text-blue-200/60 uppercase">{{ $boatItem->matricula }}</p>
-                                            <div class="mt-1 flex items-center gap-1.5">
+                                            <div class="mt-1 flex flex-wrap items-center gap-1.5">
                                                 @if ($boatItem->slip)
-                                                    <span class="text-[9px] font-bold uppercase bg-white/10 text-blue-200 px-2 py-0.5 rounded-md">
+                                                    <span class="whitespace-nowrap text-[9px] font-bold uppercase bg-white/10 text-blue-200 px-2 py-0.5 rounded-md">
                                                         Puesto #{{ $boatItem->slip->code }}
                                                     </span>
                                                 @else
-                                                    <span class="text-[9px] font-bold uppercase bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-md">
+                                                    <span class="whitespace-nowrap text-[9px] font-bold uppercase bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-md">
                                                         Sin Puesto
                                                     </span>
                                                 @endif
 
                                                 @if ($boatItem->navigation_status === 'de_viaje')
-                                                    <span class="text-[9px] font-bold uppercase bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-md">
+                                                    <span class="whitespace-nowrap text-[9px] font-bold uppercase bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-md">
                                                         En Zarpe
                                                     </span>
                                                 @endif
@@ -366,7 +428,7 @@
         <div class="fixed inset-0 bg-[#020c1b]/75 backdrop-blur-md z-[70] flex items-center justify-center p-4">
             <div class="glass-panel rounded-[2rem] p-7 max-w-md w-full animate-fade-in">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <div class="w-11 h-11 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300 shrink-0">
                         <i class="fas fa-exchange-alt text-lg"></i>
                     </div>
                     <div>
@@ -386,7 +448,7 @@
                         Cancelar
                     </button>
                     <button wire:click="confirmMoveBoat" class="btn-apple-crimson px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
-                        Confirmar Reubicación
+                        Confirmar Mudanza
                     </button>
                 </div>
             </div>
@@ -428,7 +490,7 @@
         <div class="fixed inset-0 bg-[#020c1b]/75 backdrop-blur-md z-[70] flex items-center justify-center p-4">
             <div class="glass-panel rounded-[2rem] p-7 max-w-md w-full animate-fade-in">
                 <div class="flex items-center gap-3.5 mb-5">
-                    <div class="w-11 h-11 rounded-2xl bg-[#C8102E]/25 border border-[#C8102E]/40 flex items-center justify-center text-rose-300">
+                    <div class="w-11 h-11 rounded-2xl bg-[#C8102E]/25 border border-[#C8102E]/40 flex items-center justify-center text-rose-300 shrink-0">
                         <i class="fas fa-compass text-lg"></i>
                     </div>
                     <div>
@@ -483,7 +545,7 @@
         <div class="fixed inset-0 bg-[#020c1b]/75 backdrop-blur-md z-[70] flex items-center justify-center p-4">
             <div class="glass-panel rounded-[2rem] p-7 max-w-md w-full animate-fade-in">
                 <div class="flex items-center gap-3.5 mb-5">
-                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
                         <i class="fas fa-anchor text-lg"></i>
                     </div>
                     <div>
@@ -506,7 +568,7 @@
                     <select wire:model="returnSlipId" class="w-full py-3 px-4 glass-card rounded-2xl text-sm text-white bg-[#0A192F] border border-white/20 outline-none">
                         @foreach ($allSlips as $s)
                             <option value="{{ $s->id }}" class="bg-[#0A192F] text-white">
-                                Puesto #{{ $s->code }} — Zona {{ $s->zone->name }} {{ $returningBoat->slip_id === $s->id ? '(Su puesto asignado)' : '' }}
+                                Puesto #{{ $s->code }} — Zona {{ $s->zone->name }} ({{ $s->status === 'free' ? 'Libre' : 'Ocupado' }}) {{ $returningBoat->activeSailing?->origin_slip_id === $s->id ? '— Su puesto de origen' : '' }}
                             </option>
                         @endforeach
                     </select>

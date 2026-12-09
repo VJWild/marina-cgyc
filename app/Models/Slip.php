@@ -8,7 +8,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Slip extends Model
 {
-    protected $fillable = ['code', 'zone_id', 'sort_order', 'max_aforo_ft', 'status'];
+    protected $fillable = [
+        'zone_id',
+        'code',
+        'sort_order',
+        'max_aforo_ft',
+        'status',
+    ];
+
+    protected $casts = [
+        'sort_order' => 'integer',
+        'max_aforo_ft' => 'decimal:2',
+    ];
 
     public function zone(): BelongsTo
     {
@@ -20,13 +31,15 @@ class Slip extends Model
         return $this->hasMany(Boat::class);
     }
 
-    // Actualiza automáticamente el estado ocupado/libre según embarcaciones asignadas
     public function syncStatus(): void
     {
-        if ($this->status === 'maintenance') {
-            return;
-        }
-        $hasActiveBoats = $this->boats()->where('navigation_status', '!=', 'de_baja')->exists();
-        $this->update(['status' => $hasActiveBoats ? 'occupied' : 'free']);
+        $hasBoatInMarina =$this->boats()
+            ->whereNull('deleted_at')
+            ->where('navigation_status', 'en_marina')
+            ->exists();
+
+        $this->update([
+            'status' => $hasBoatInMarina ? 'occupied' : 'free',
+        ]);
     }
 }
